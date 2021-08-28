@@ -1,19 +1,17 @@
-**There is a map**
-The map consists of 256 x 256 pixels, where each pixel contains either:
+**The map**
+consists of 256 x 256 pixels, where each pixel contains either:
 - an empty space
 - a piece of food
 - an organism
 
-**Cycles**
-Everything on the map is updated synchronously during a cycle.
-Cycles happens sequentially
+**Cycles** happens sequentially and very often. Each cycle, everything on the map is updated synchronously.
 
 **Food**
-Food spawns at random positions such that there will always be 300 pieces of food on the map at any time.
+spawns at random positions such that there will always be 300 pieces of food on the map at any time.
 Food never gets old and cannot move.
 
 **Organisms**
-Organisms need food to survive. They start with 0 hunger and dies when reaching 100 hunger. 
+need food to survive. They start with 0 hunger and dies when reaching 100 hunger. 
 Each cycle, every organism's hunger increases by 1.
 When an organism is positioned at the same pixel as a piece of food, it eats it, resetting its hunger to 0, and causing the food to be removed from the map.
 
@@ -22,7 +20,8 @@ Each cycle an organism can perform a single action, which is either a single ste
 The DNA of an organism consists of 1000 digits, where each digit is either 0, 1, 2 or 3.
 The digits encode a sequence of instructions, and are interpreted from left to right. As soon as an ACTION instruction is met, the organism will perform the given action for the current cycle.
 
-The instruction set is:
+**The instruction set**
+looks like this:
 
 INSTRUCTION:
 1. MOVE
