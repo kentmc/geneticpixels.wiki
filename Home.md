@@ -1,19 +1,36 @@
-**The map**
-consists of 256 x 256 pixels, where each pixel contains either:
-- an empty space
-- a piece of food
-- an organism
-
-**Cycles** happens sequentially and very often. Each cycle, everything on the map is updated synchronously.
+**Map**
+- Consists of 256 x 256 pixels, where each pixel contains either:
+- - An empty space.
+- - An Organism.
+- - A piece of Food.
 
 **Food**
-spawns at random positions such that there will always be 300 pieces of food on the map at any time.
-Food never gets old and cannot move.
+- There is always the same amount of Food on the Map at any time.
+- When eaten by an Organism, a new piece of Food will spawn at a random position on the Map.
+- Cannot move.
 
-**Organisms**
-need food to survive. They start with 0 hunger and dies when reaching 100 hunger. 
-Each cycle, every organism's hunger increases by 1.
-When an organism is positioned at the same pixel as a piece of food, it eats it, resetting its hunger to 0, and causing the food to be removed from the map.
+**Cycle**
+- A single step forward in time
+
+**Organism**
+- There is always the same amount of Organisms on the map at any time.
+- Starts with 0 hunger, increases hunger by 1 for each Cycle and dies when hunger reaches a predefined number.
+- When dead, it is removed from the Map and a new Organism spawns at a random position on the Map.
+- Eats any Food at the same position on the Map as itself, resetting its hunger to 0.
+- Performs an action every cycle by evaluating it's DNA
+
+**DNA**
+- A sequence of a configurable amount of digits where each digit is 0, 1, 2 or 3.
+- Determines the Action an Organism performs each Cycle based on its Inputs.
+
+**Action**
+- An action is a single step in one of the four directions up, down, left, right or the decision to stay in place.
+
+**Inputs**
+- An Organism can use a number of Inputs to decide what Action to choose: 
+- - Whether the last map boundary it was positioned at was all the way up, down, left or right.
+- - Whether a random chance of 1/2, 1/4, 1/8 or 1/16 happens.
+- - Whether it's hunger is above 20, 40, 60 or 80.
 
 Each cycle an organism can perform a single action, which is either a single step in one of 4 directions (left, up, right, down), or the decision to stand still. The chosen action is determined every cycle by interpreting the DNA. Whenever an organism is created, it is given the DNA of the oldest living organism (in all time) with a set of random modifications.
 
@@ -50,8 +67,8 @@ LAST_WALL_HIT_CONDITION:
 RANDOM_CONDITION:
 1. with 1/2 chance, return true
 2. with 1/4 chance, return true
-3. with 1/16 chance, return true
-4. with 1/32 chance, return true
+3. with 1/8 chance, return true
+4. with 1/16 chance, return true
 
 HUNGER_CONDITION:
 1. if hunger > 20, return true
