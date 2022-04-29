@@ -96,7 +96,7 @@ the value of the 4 next instructions in base 4.
 - Example: 3333 = 255
 - Example: 1023 = 75
 
-**Example program*
+**Example program**
 
 The DNA
 `2411124313`
