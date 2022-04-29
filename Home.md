@@ -1,4 +1,4 @@
-* denotes a configurable value
+\* denotes a configurable value
 
 **Map**
 - Consists of 256* x 256* pixels, where each pixel contains either:
